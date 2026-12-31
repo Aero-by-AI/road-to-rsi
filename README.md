@@ -18,9 +18,9 @@ An AI that works on itself has to go around a loop: find a flaw, look inside, ch
 |---|---|---|---|
 | **See itself working** | Good research libraries, for a model they load themselves | Layer by layer traces in [live-weights](https://github.com/Aero-by-AI/live-weights), and an answer trace in [Demiurge](https://github.com/Aero-by-AI/demiurge) that points to the pieces behind a word | Works on the full 35B model |
 | **Change itself without restarting** | Edit the file, convert, quantize, load everything again | Weight editing in GPU memory, with the model running | Works, and every change can be undone |
-| **Stop in the middle of a thought** | Debuggers that run the model inside themselves | A debugger that attaches to an engine that is already running (Gufo, built with my patch) | Stopping works on the full model. Changing the state while stopped was proven on a copy cut to 4 layers |
+| **Stop in the middle of a thought** | Debuggers that run the model inside themselves | A debugger that attaches to an engine that is already running (Gufo, built with my patch) | Stopping and going on works on the full model: 300 of 300 answers unchanged. Changing the state while stopped was proven on a copy cut to 4 layers |
 | **Know if it got better** | It is easy to let the model grade itself | A judge in plain code, sealed questions and random controls | Works, and has approved no improvement so far |
-| **Remember what it tried** | A context that fills up and wears out | Memory circuits, and a notebook that passes from one run to the next | Circuits passed in short tests. Long work is being tested now |
+| **Remember what it tried** | A context that fills up and wears out | Memory circuits, and a notebook that passes from one run to the next | Circuits passed in short tests, and long work is being tested now. The notebook between runs is built, but has not been used with the real model |
 | **Follow a process** | Loose recipes | 16 rules for the smallest edit, 11 rules for RSI | Qwen4 already edited itself with the 16. The 11 are not proven as a set |
 
 ## The debugger
@@ -33,37 +33,37 @@ With a debugger that works live, the idea goes into the running model, the quest
 
 There are three live injections, each in a different place:
 
-1. **In the weights.** A separate program finds each tensor in GPU memory and writes to it while the model is loaded. The file on disk stays as it was, and restoring puts the original bytes back.
+1. **In the weights.** A separate program finds the tensors in GPU memory (648 of the 882 in Qwen4) and writes to them while the model is loaded. The file on disk stays as it was, and restoring puts the original bytes back.
 2. **In the thought.** The model stops after a layer, in the middle of a word. The state can be read and changed. Then it steps one layer, or goes on with the same calculation.
 3. **In the memory.** A conversation becomes a small change in the weights. It goes in, 32 fixed symbols pass through the model once, and it comes out. The model remembers the conversation without having the text in its context.
 
-The [live-weights table](https://github.com/Aero-by-AI/live-weights#readme) compares the debugger with the others I read, by the same three criteria.
+The [live-weights table](https://github.com/Aero-by-AI/live-weights#readme) compares the debugger with the others I read, by three criteria: it holds the calculation in the middle of a word, it changes the state while stopped, and it works on a separate engine that is already running.
 
 ## The path
 
-**27 November. It started with damage.** I wanted to know what compression breaks in a model, from a single weight up to the answer. I expected to find the place of the damage. It has no place: it is spread everywhere. What does show is doubt. On one set of sums, checking the 20% of answers the model was least sure of caught 78% of its errors.†
+**27 to 29 November. It started with damage.** I wanted to know what compression breaks in a model, from a single weight up to the answer. I expected to find the place of the damage. It has no place: it is spread everywhere. What does show is doubt. On one set of sums, checking the 20% of answers the original model was least sure of caught 78% of its errors. In the compressed versions, it caught 39% to 68%.†
 
-**11 December. Small and cheap.** I can't compete with companies that run tests costing millions. I decided that ten good 10-minute tests are worth more than one long one. In a small model, 3 matrices out of 196 recovered 18.7% of what compression had taken. Three random ones recovered 2.7%.
+**11 December. Small and cheap.** I can't compete with companies that run tests costing millions. I decided that ten good 10-minute tests are worth more than a single one-hour test. In a small model, 3 matrices out of 196 recovered 18.7% of what compression had taken. Three random ones recovered 2.7%.
 
 **20 December. The model awake.** I asked myself why the weights had to be edited in a file if they were already in memory. That day the first change was written into a loaded model. The answer changed, I restored it, and the original answer came back identical.† live-weights went public the next day.
 
-**21 and 22 December. The blind search.** With the judge ready, 102 edits were tried and none was approved.† I also looked for the "maths area" and switched off 45 experts that seemed to be it. The hard sums stayed at 24 out of 24.† A skill does not live where it lights up.
+**21 and 22 December. The blind search.** On the 21st, with the judge ready, 102 trials were run, skipping layers or simplifying matrices, and none was approved.† On the 22nd I looked for the "maths area" and switched off 45 experts that seemed to be it. The hard sums stayed at 24 out of 24.† A skill does not live where it lights up.
 
-**24 December. Pulse.** The model made things up about a fact it knew.† Instead of searching blindly, I wrote the right answer and followed both paths, the right one and its own, to the layer where they split. From there the search moves to both sides and looks for the smallest change that brings the answer back. On the same day I dropped "AGI" as a goal and kept RSI, with the finish line at the top of this page.
+**24 December. Pulse.** The model made things up about a fact it knew.† Instead of searching blindly, I wrote the right answer and followed both paths, the right one and its own. At first the search started at the layer where they were furthest apart, and on a new case it failed that same night. Since then it scans the whole model, starts where a touch helps most, moves to both sides and looks for the smallest change that brings the answer back. On the same day I dropped "AGI" as a goal and kept RSI, with the finish line at the top of this page.
 
-**25 December. The model edited itself.** I changed models too: the earlier one had been altered before I got it and could contaminate the results. Qwen4 received 16 rules and the tools. The first edit it approved failed my check, because random changes did the same in 6 out of 10 draws. I fixed the rules and it tried again. It chose the question, wrote the target answer, scanned its 40 layers and changed four of them. That edit beat the controls.
+**25 December. The model edited itself.** I changed models too: the earlier one had been altered before I got it and could contaminate the results. Qwen4 received 15 rules and the tools. The first edit it approved failed my check, because random changes did the same in 6 out of 10 draws. I fixed the rules, which became 16, and it tried again. It chose the question, wrote the target answer, scanned its 40 layers in bands of four and changed four of them. That edit beat the controls.
 
 <p align="center"><img src="https://raw.githubusercontent.com/Aero-by-AI/live-weights/main/docs/self-edit-qwen4.png" alt="Qwen4 edited four of its own layers while running. Before, it gives no death toll for the Great Chinese Famine. After, it does" width="100%"></p>
 
-It also showed the limit. With thinking on, the original model already knew the answer. The edit taught it nothing new: it only let the model say, without thinking, what it already knew. And two neighbouring answers got worse.
+It also showed the limit. With thinking on, the original model already knew the answer. The edit taught it nothing new: it only let the model say, without thinking, what it already knew. And of 12 other questions on censored subjects, two got worse.
 
-**26 December. The leak.** A whole round was lost and the model refused every request for about three hours. I blamed the strength of the edits. The cause was the write itself, which ran past the edge of a memory page and damaged the tensor next to it. Once I understood it, I could predict which neighbour would be hit: 146 out of 146.
+**26 December. The leak.** A whole round was lost and the model refused every request for about three hours. I blamed the strength of the edits. The cause was the write itself, which ran past the end of a block of GPU memory and damaged the tensor stored next. Once I understood it, I could predict which neighbour would be hit: 146 out of 146.
 
-**27 December. Insisting.** The machine went down in the middle of a test, before one useful number. I repeated it with pauses and it finished. The next two days brought Demiurge, a lab that runs the 35B model from the disk with every head and every expert within reach, and Pulse Core, a language for writing circuits that enter the model and leave it.
+**27 December. Insisting.** The machine went down in the middle of a test, before one useful number. I repeated it with pauses and it finished. That night I started Demiurge, a lab that runs the 35B model from the disk with every head and every expert within reach. Then came Pulse Core, a language for writing circuits that enter the model and leave it. Both went public on the 29th.
 
-**28 December. One copy working on the other.** One copy of Qwen4 received tools to fix another. It found a real flaw by itself: spelling words of six letters or more backwards. It tried five changes and fixed nothing. It also got the answer key wrong on the same subjects as the copy it was examining. The truth has to come from outside.
+**28 December. One copy working on the other.** One copy of Qwen4 received tools to fix another. It found a real flaw: spelling words of six letters or more backwards. It tried five changes and fixed nothing. It also got the answer key wrong on the same subjects as the copy it was examining. The truth has to come from outside.
 
-**29 December. Memory without text.** The conversation turned into a circuit answered 9 out of 9 questions. Left on all the time, the same circuit got 4. It works better when it fires once and leaves.
+**29 December. Memory without text.** The conversation turned into a circuit answered 9 out of 9 questions. Another version, left on all the time, got 4. It works better when it fires once and leaves.
 
 **31 December. The parts together.** See [Today](#today).
 
@@ -75,27 +75,27 @@ A number means little without the one beside it, so each result comes with its c
 
 | Question | Result | Control | Verdict |
 |---|---|---|---|
-| Can blind edits improve the model?† | 0 of 102 approved. The best went from 269 to 285 of 512 on familiar kinds of question | The same edit on new kinds: 297 to 296 of 384 | Failed |
+| Can blind edits improve the model?† | 0 of 102 trials approved. The best went from 269 to 285 of 512 on familiar kinds of question | The same edit on new kinds: 297 to 296 of 384 | Failed |
 | Can the model choose its own edit? | Gives the number in 6 of 12 phrasings | Original 0 of 12, random 3 of 60, unrelated directions 2 of 120 | Passed, one case |
 | Did that edit hurt its maths? | 130 of 134 hard problems | Original 130, random 128, 129 and 131 | No visible loss, but the test is near its ceiling |
-| Does it matter which neurons are changed? | 24 of 30 subjects told, changing 0.09% of them | Random neurons: 4, 0 and 1 | Yes, though the full criterion was not met |
-| Can one answer be fixed without touching others? | 19 of 30, up from 7 | The next word changed in 108 of 300 unrelated texts | Failed: it leaks |
+| Does it matter which neurons are changed? | 24 of 30 subjects told, rotating 0.09% of the neurons in layers 8 to 36 | Random neurons: 4, 0 and 1 | Yes, but the full criterion was not met: it also invented or denied in 10 answers, against 3 in the original |
+| Can one behaviour be changed without touching the rest? | A refusal flipped in 19 of 30 phrasings, up from 7 | The next word changed in 108 of 300 unrelated texts | Failed: it leaks |
 | Can we find the pieces that decided a word? | The 8 pieces found weighed more than 8 random ones in 24 of 24 texts | Removing them changed the word in 11 of 24 texts, random ones in 2 of 120 draws | Passed |
-| Who brings back the start of a conversation? | 16 of 160 attention heads raise the facts recovered from 42.1% to 85.5% | Best of 3 random groups: 66.9% | Passed when reading. When writing, 15 of 36 |
+| Who brings back the start of a conversation? | 16 of 160 attention heads raise the correct fact tokens from 42.1% to 85.5% | Best of 3 random groups: 66.9% | Passed when reading. When writing, 15 of 36 |
 | Does a push of "curiosity" solve more puzzles? | 35 of 40 | No push 37, random push 39 | Failed |
-| Can a conversation become a change in the weights? | 9 of 9, using 32 positions instead of 117 to 139 | Nothing 0 of 9, circuit from another conversation 0 of 9 | Passed, in short conversations |
-| Does Demiurge do the same sums as the reference? | 63,326,236 values, 0 different | | Passed, on 24 tokens |
+| Can a conversation become a change in the weights? | 9 of 9, using 32 positions instead of 117 to 139 | Nothing 0 of 9. Circuit from another conversation 0 of 9 when read, 1 by the automatic score | Passed, in short conversations |
+| Does Demiurge do the same sums as the reference? | 63,326,236 values, 0 different | The reference is Gufo's CPU code | Passed, on 24 tokens |
 
 Details, limits and other studies: [technical findings](https://github.com/Aero-by-AI/live-weights/tree/main/findings) and [Qwen4 Reversed](https://github.com/Aero-by-AI/qwen4-reversed).
 
 ## Mistakes that became rules
 
-- **"0 of 3 at random" fooled me.** Three draws prove nothing. Now there are at least 10.
+- **"0 of 3 at random" fooled me.** The same question later gave 6 of 10. Three draws prove nothing, and now there are at least 10.†
 - **Random can be a weak opponent.** A random direction disturbed ordinary text 3.4 times less than a real one. The strong control is a real direction from another subject.
-- **The probability went up and the answer was wrong.** In one case the search said "correct" for an answer that denied the fact. Now the whole answer is read.
+- **The probability went up and the answer was wrong.** In one case the search said "correct" for an answer that denied the fact. Now the whole answer is read.†
 - **I tested only without thinking.** With thinking on, the model already knew. A flaw only counts if it survives both ways.
-- **The ruler shakes too.** Changing the last bit or two in one row of one layer already changes 35 of 300 answers. Every effect is now compared with that.
-- **Sums do not measure everything.** Shuffling a whole matrix knocked out fewer than 4 of 64 sums. The damage showed up in stories and feelings.
+- **The ruler shakes too.** Changing the last bit or two in one row of one layer already changes the next word in about 35 of 300 texts. Every effect is now compared with that.
+- **Sums do not measure everything.** Shuffling a whole matrix in layer 10 or 21 knocked out fewer than 4 of 64 sums. When I switched to ordinary texts, with a matrix in layer 5, the damage was in stories, feelings and dialogue, and almost none in facts and code.
 - **Fixing the case and spoiling its neighbour is not fixing.** The neighbours are now chosen before the edit.
 
 ## The 11 rules
@@ -123,7 +123,7 @@ Rules 3 to 7 came out of my own measurements. The others are still candidates, a
 - [SEAL, Self-Adapting Language Models](https://arxiv.org/abs/2506.10943) (2025): the model writes its own training data.
 - [Language Models Can Rewrite Their Own Weights](https://arxiv.org/abs/2611.21885) (16 November 2026): the model starts from a diagnosis of its own flaw.
 - [Recursive Self-Editing](https://arxiv.org/abs/2611.29513) (22 November 2026): five generations of edits written by the model.
-- [Self-Improvement Memory](https://arxiv.org/abs/2611.18856) (13 November 2026): keeping every attempt, including the ones that failed. My notebook between runs adapts this idea.
+- [Self-Improvement Memory](https://arxiv.org/abs/2611.18856) (13 November 2026): keeping every attempt, including the ones that failed. My notebook between runs adapts this idea, and is not proven yet.
 
 **Where knowledge lives and how to edit it:**
 - [ROME](https://arxiv.org/abs/2202.05262) and [MEMIT](https://arxiv.org/abs/2210.07229): editing facts, and testing the neighbours as well as the target.
@@ -144,23 +144,23 @@ The tools exist one by one. What I am building now puts them into a single loop,
 - At each step it chooses a change in a piece of the model. The program applies it, asks the questions, compares the answers with the right ones and undoes it.
 - Six tiny rules go in as circuits, each at its moment: start, every step, going off course, success, failure and goal reached.
 - The context is cleaned at every step. What stays is a short note, and the subjects that are not used fade away.
-- The same AI also runs with all of this switched off. That is the control.
+- The same AI will also run with all of this switched off. That is the control.
 
-The first run is in progress as I write, with three small goals. The first change it tested got 0 of 6 and went into the notebook as a failure. There is no result yet, and this loop is not public yet.
+The first run is still in progress, with three small goals. An earlier start had to be stopped because of a defect in the program. At 16:20 on 31 December it had finished four steps of the first goal: two changes got 0 of 6 each and went into the notebook as failures, and in the other two steps the AI did not propose a valid change. There is no result yet, and this loop is not public yet.
 
 What is still open:
 
 - No edit has improved the model and also passed the sealed questions.
 - I don't know how to fix one answer without leaking into others.
 - Memory by circuit has not been proven in long conversations.
-- Nobody knows yet whether the improved model would make the next edit better than the original. That is the question that decides everything.
+- I have not been able to test yet whether an improved model of mine would make the next edit better than the original. That is the question that decides everything.
 
 ## The tools
 
 | | |
 |---|---|
 | [live-weights](https://github.com/Aero-by-AI/live-weights) | Edit, debug and measure a model while it runs |
-| [Demiurge](https://github.com/Aero-by-AI/demiurge) | A lab for the inside of a running model: trace, switch off, inject |
+| [Demiurge](https://github.com/Aero-by-AI/demiurge) | A lab for the inside of a model: trace, switch off, inject |
 | [Pulse Core](https://github.com/Aero-by-AI/pulse-core) | The language for circuits that go in and come out |
 | [weights-mcp](https://github.com/Aero-by-AI/weights-mcp) | Lets an AI read and compare weights by itself |
 | [agent-sandbox](https://github.com/Aero-by-AI/agent-sandbox) | A closed box where the model works on its own weights |
