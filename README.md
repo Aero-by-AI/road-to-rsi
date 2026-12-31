@@ -1,6 +1,8 @@
 # The road to RSI
 
-**Josué Iñaki Pico (Aero-by-AI)** · as of 31 December 2026 · [Português](README.pt.md)
+**Josué Iñaki Pico (Aero-by-AI)** · as of 31 December 2026
+
+**English** · [Português](README.pt.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Hrvatski](README.hr.md) · [Български](README.bg.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
 
 An AI has really improved itself when the version it made can make a better next change than the original could, with the same flaw to fix and the same number of attempts.
 

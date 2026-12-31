@@ -1,6 +1,8 @@
 # O caminho até o RSI
 
-**Josué Iñaki Pico (Aero-by-AI)** · situação em 31 de dezembro de 2026 · [English](README.md)
+**Josué Iñaki Pico (Aero-by-AI)** · situação em 31 de dezembro de 2026
+
+[English](README.md) · **Português** · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Hrvatski](README.hr.md) · [Български](README.bg.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
 
 Uma IA só melhorou a si mesma de verdade quando a versão que ela criou consegue fazer uma próxima mudança melhor do que a original faria, com a mesma falha para consertar e o mesmo número de tentativas.
 
