@@ -10,7 +10,15 @@ Esa es la línea de meta que uso para la automejora recursiva (RSI). Mis modelos
 
 Para mí, el RSI son dos cosas juntas: **un conjunto de herramientas que la IA pueda usar de verdad y un conjunto de reglas bien definidas para el proceso de mejora.** Cuando busqué, no encontré el conjunto de herramientas, así que empecé a construirlo.
 
-[Lo que faltaba](#lo-que-faltaba) · [El depurador](#el-depurador) · [El camino](#el-camino) · [Los números](#los-números) · [Errores que se volvieron reglas](#errores-que-se-volvieron-reglas) · [Las 11 reglas](#las-11-reglas) · [Lo que estudié](#lo-que-estudié) · [Hoy](#hoy)
+[Sobre el método: experimentación exploratoria](#about-the-method) · [Lo que faltaba](#lo-que-faltaba) · [El depurador](#el-depurador) · [El camino](#el-camino) · [Los números](#los-números) · [Errores que se volvieron reglas](#errores-que-se-volvieron-reglas) · [Las 11 reglas](#las-11-reglas) · [Lo que estudié](#lo-que-estudié) · [Hoy](#hoy)
+
+<a id="about-the-method"></a>
+
+## Sobre el método: experimentación exploratoria
+
+Los estudios y las pruebas de este repositorio se hacen por *experimentación exploratoria*: parten de un concepto inicial, no de la teoría ya hecha, y siguen lo que muestran los experimentos. No se puede llegar a un lugar completamente nuevo con un manual que ya dice cómo es el camino y cómo funciona.
+
+Por eso encontrarás nombres fantasiosos y analogías en medio de partes científicas, a veces para cosas que ya tienen un nombre técnico. Aquí, por ejemplo, un *circuito de memoria* es un cambio pequeño en los pesos que guarda una conversación. El nombre muestra cómo se exploró la idea. Lo que sostiene cada resultado son las mediciones, los controles y los límites escritos junto a él.
 
 ## Lo que faltaba
 

@@ -10,7 +10,15 @@ To je ciljna crta koju koristim za rekurzivno samopoboljšanje (RSI). Moji je mo
 
 Za mene je RSI dvoje zajedno: **skup alata koje AI doista može koristiti i skup jasno određenih pravila za proces poboljšanja.** Kad sam krenuo tražiti, skup alata nisam našao, pa sam ga počeo graditi.
 
-[Što je nedostajalo](#što-je-nedostajalo) · [Debugger](#debugger) · [Put](#put) · [Brojke](#brojke) · [Pogreške koje su postale pravila](#pogreške-koje-su-postale-pravila) · [11 pravila](#11-pravila) · [Što sam proučio](#što-sam-proučio) · [Danas](#danas)
+[O metodi: istraživačko eksperimentiranje](#about-the-method) · [Što je nedostajalo](#što-je-nedostajalo) · [Debugger](#debugger) · [Put](#put) · [Brojke](#brojke) · [Pogreške koje su postale pravila](#pogreške-koje-su-postale-pravila) · [11 pravila](#11-pravila) · [Što sam proučio](#što-sam-proučio) · [Danas](#danas)
+
+<a id="about-the-method"></a>
+
+## O metodi: istraživačko eksperimentiranje
+
+Studije i testovi u ovom repozitoriju rade se *istraživačkim eksperimentiranjem*: polaze od početnog koncepta, a ne od gotove teorije, i slijede ono što eksperimenti pokažu. Ne može se stići na potpuno novo mjesto s priručnikom koji već govori kakav je put i kako funkcionira.
+
+Zato ćete usred znanstvenih dijelova naći maštovite nazive i analogije, ponekad za stvari koje već imaju stručni naziv. Ovdje, na primjer, *memorijski sklop* je mala izmjena u težinama koja čuva razgovor. Naziv pokazuje kako se ideja istraživala. Svaki rezultat počiva na mjerenjima, kontrolama i ograničenjima zapisanima uz njega.
 
 ## Što je nedostajalo
 

@@ -10,7 +10,15 @@ That is the finish line I use for recursive self-improvement (RSI). My models ha
 
 For me, RSI is two things together: **a set of tools the AI can really use, and a set of well-defined rules for the process of improving.** When I went looking, I did not find the set of tools, so I started building it.
 
-[What was missing](#what-was-missing) · [The debugger](#the-debugger) · [The path](#the-path) · [The numbers](#the-numbers) · [Mistakes that became rules](#mistakes-that-became-rules) · [The 11 rules](#the-11-rules) · [What I studied](#what-i-studied) · [Today](#today)
+[About the method: exploratory experimentation](#about-the-method) · [What was missing](#what-was-missing) · [The debugger](#the-debugger) · [The path](#the-path) · [The numbers](#the-numbers) · [Mistakes that became rules](#mistakes-that-became-rules) · [The 11 rules](#the-11-rules) · [What I studied](#what-i-studied) · [Today](#today)
+
+<a id="about-the-method"></a>
+
+## About the method: exploratory experimentation
+
+The studies and tests in this repository are done by *exploratory experimentation*: they start from an initial concept, not from ready-made theory, and follow what the experiments show. You cannot reach a completely new place with a manual that already tells you what the road is like and how it works.
+
+So you will find fanciful names and analogies inside scientific parts, sometimes for things that already have a technical name. Here, for example, a *memory circuit* is a small change in the weights that holds a conversation. The name shows how the idea was explored. What supports each result is the measurements, controls and limits written next to it.
 
 ## What was missing
 

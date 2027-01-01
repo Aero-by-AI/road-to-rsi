@@ -10,7 +10,15 @@ Essa é a linha de chegada que uso para o autoaperfeiçoamento recursivo (RSI). 
 
 Para mim, RSI são duas coisas juntas: **um conjunto de ferramentas que a IA consiga usar de verdade e um conjunto de regras bem definidas para o processo de melhorar.** Quando fui procurar, não achei esse conjunto de ferramentas, então comecei a construir.
 
-[O que faltava](#o-que-faltava) · [O debugger](#o-debugger) · [A trajetória](#a-trajetória) · [Os números](#os-números) · [Erros que viraram regra](#erros-que-viraram-regra) · [As 11 regras](#as-11-regras) · [O que estudei](#o-que-estudei) · [Hoje](#hoje)
+[Sobre o método: experimentação exploratória](#about-the-method) · [O que faltava](#o-que-faltava) · [O debugger](#o-debugger) · [A trajetória](#a-trajetória) · [Os números](#os-números) · [Erros que viraram regra](#erros-que-viraram-regra) · [As 11 regras](#as-11-regras) · [O que estudei](#o-que-estudei) · [Hoje](#hoje)
+
+<a id="about-the-method"></a>
+
+## Sobre o método: experimentação exploratória
+
+Os estudos e testes deste repositório são feitos por *experimentação exploratória*: partem de um conceito inicial, não da teoria pronta, e seguem o que os experimentos mostram. Não dá para chegar a um lugar completamente novo com um manual que já diz como é o caminho e como ele funciona.
+
+Por isso você vai encontrar nomes fantasiosos e analogias no meio de partes científicas, às vezes para coisas que já têm nome técnico. Aqui, por exemplo, um *circuito de memória* é uma pequena mudança nos pesos que guarda uma conversa. O nome mostra como a ideia foi explorada. O que sustenta cada resultado são as medidas, os controles e os limites escritos junto dele.
 
 ## O que faltava
 

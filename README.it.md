@@ -10,7 +10,15 @@ Questo è il traguardo che uso per l'automiglioramento ricorsivo (RSI). I miei m
 
 Per me l'RSI è due cose insieme: **un insieme di strumenti che l'IA possa usare davvero e un insieme di regole ben definite per il processo di miglioramento.** Quando li ho cercati, gli strumenti non li ho trovati, così ho iniziato a costruirli.
 
-[Che cosa mancava](#che-cosa-mancava) · [Il debugger](#il-debugger) · [La strada](#la-strada) · [I numeri](#i-numeri) · [Errori diventati regole](#errori-diventati-regole) · [Le 11 regole](#le-11-regole) · [Che cosa ho studiato](#che-cosa-ho-studiato) · [Oggi](#oggi)
+[Sul metodo: sperimentazione esplorativa](#about-the-method) · [Che cosa mancava](#che-cosa-mancava) · [Il debugger](#il-debugger) · [La strada](#la-strada) · [I numeri](#i-numeri) · [Errori diventati regole](#errori-diventati-regole) · [Le 11 regole](#le-11-regole) · [Che cosa ho studiato](#che-cosa-ho-studiato) · [Oggi](#oggi)
+
+<a id="about-the-method"></a>
+
+## Sul metodo: sperimentazione esplorativa
+
+Gli studi e le prove di questo repository sono fatti per *sperimentazione esplorativa*: partono da un concetto iniziale, non dalla teoria già pronta, e seguono ciò che gli esperimenti mostrano. Non si può arrivare in un posto completamente nuovo con un manuale che dice già com'è la strada e come funziona.
+
+Per questo troverai nomi fantasiosi e analogie in mezzo a parti scientifiche, a volte per cose che hanno già un nome tecnico. Qui, per esempio, un *circuito di memoria* è una piccola modifica dei pesi che conserva una conversazione. Il nome mostra come è stata esplorata l'idea. A sostenere ogni risultato sono le misure, i controlli e i limiti scritti accanto.
 
 ## Che cosa mancava
 

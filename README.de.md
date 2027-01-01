@@ -10,7 +10,15 @@ Das ist die Ziellinie, die ich für rekursive Selbstverbesserung (RSI) verwende.
 
 Für mich ist RSI zweierlei zusammen: **eine Reihe von Werkzeugen, die die KI wirklich benutzen kann, und eine Reihe klar festgelegter Regeln für den Prozess der Verbesserung.** Als ich danach suchte, fand ich die Werkzeuge nicht, also fing ich an, sie zu bauen.
 
-[Was fehlte](#was-fehlte) · [Der Debugger](#der-debugger) · [Der Weg](#der-weg) · [Die Zahlen](#die-zahlen) · [Fehler, die zu Regeln wurden](#fehler-die-zu-regeln-wurden) · [Die 11 Regeln](#die-11-regeln) · [Was ich studiert habe](#was-ich-studiert-habe) · [Heute](#heute)
+[Zur Methode: exploratives Experimentieren](#about-the-method) · [Was fehlte](#was-fehlte) · [Der Debugger](#der-debugger) · [Der Weg](#der-weg) · [Die Zahlen](#die-zahlen) · [Fehler, die zu Regeln wurden](#fehler-die-zu-regeln-wurden) · [Die 11 Regeln](#die-11-regeln) · [Was ich studiert habe](#was-ich-studiert-habe) · [Heute](#heute)
+
+<a id="about-the-method"></a>
+
+## Zur Methode: exploratives Experimentieren
+
+Die Studien und Tests in diesem Repository entstehen durch *exploratives Experimentieren*: Sie gehen von einem ersten Konzept aus, nicht von fertiger Theorie, und folgen dem, was die Experimente zeigen. Man kann keinen völlig neuen Ort erreichen, wenn man ein Handbuch hat, das schon sagt, wie der Weg aussieht und wie er funktioniert.
+
+Deshalb findest du mitten in wissenschaftlichen Teilen fantasievolle Namen und Analogien, manchmal für Dinge, die bereits einen Fachbegriff haben. Hier zum Beispiel: Ein *Gedächtnis-Schaltkreis* ist eine kleine Änderung der Gewichte, die ein Gespräch festhält. Der Name zeigt, wie die Idee erkundet wurde. Was jedes Ergebnis trägt, sind die Messungen, Kontrollen und Grenzen, die daneben stehen.
 
 ## Was fehlte
 
