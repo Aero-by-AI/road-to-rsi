@@ -1,6 +1,6 @@
 # La strada verso l'RSI
 
-**Josué Iñaki Pico (Aero-by-AI)** · al 31 dicembre 2026
+**Josué Iñaki Pico (Aero-by-AI)** · al 1 gennaio 2027
 
 [English](README.md) · [Português](README.pt.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Hrvatski](README.hr.md) · [Български](README.bg.md) · **Italiano** · [Deutsch](README.de.md)
 
@@ -117,12 +117,12 @@ Il processo che qui ogni IA deve seguire, chiunque sia alla guida:
 3. Correggere solo ciò che il modello sa già.
 4. Prima di toccare qualsiasi cosa, scrivere la risposta giusta, che cosa farebbe rinunciare e che cosa non deve peggiorare.
 5. Una modifica alla volta, la più piccola che funziona.
-6. Confrontare con 10 modifiche casuali della stessa dimensione.
+6. Filtrare con 10 modifiche casuali di pari spinta. Approvarla solo se batte tutte le 20k − 1, k = modifiche provate.
 7. Decidere leggendo le risposte a domande non usate nella ricerca.
 8. Chi modifica non vede, non cambia e non giudica il test finale.
 9. Tornare sempre allo stato approvato, e controllare di esserci tornati.
 10. Registrare tutto, anche i fallimenti. Il ciclo successivo comincia leggendolo.
-11. Chiamarlo RSI solo se il modello nuovo trova una modifica migliore di quella che troverebbe l'originale.
+11. Chiamarlo RSI solo se il modello nuovo modifica una copia dello stesso modello meglio dell'originale.
 
 Le regole da 3 a 7 sono nate dalle mie misure. Le altre sono ancora candidate, e la regola 1 è a metà.
 
@@ -154,9 +154,9 @@ Gli strumenti esistono uno per uno. Quello che sto costruendo adesso li mette in
 - A ogni passo sceglie una modifica in un pezzo del modello. Il programma la applica, fa le domande, confronta le risposte con quelle giuste e la annulla.
 - Sei regole minime entrano come circuiti, ognuna al suo momento: inizio, ogni passo, uscita di rotta, successo, fallimento e obiettivo raggiunto.
 - Il contesto viene pulito a ogni passo. Resta una nota breve, e gli argomenti che non vengono usati sbiadiscono.
-- La stessa IA girerà anche con tutto questo spento. È il controllo.
+- La stessa IA gira anche con tutto questo spento. Quello è il controllo.
 
-La prima esecuzione è ancora in corso, con tre obiettivi piccoli. Un avvio precedente è stato fermato per un difetto del programma. Alle 16:20 del 31 dicembre aveva finito quattro passi del primo obiettivo: due modifiche hanno dato 0 su 6 ciascuna e sono finite nel quaderno come fallimenti, e negli altri due passi l'IA non ha proposto una modifica valida. Non c'è ancora un risultato, e questo ciclo non è ancora pubblico.
+La prima esecuzione è finita il 31 dicembre, con tre obiettivi piccoli e una sola esecuzione per parte. Con il ciclo acceso, l'IA ha chiuso 2 dei 3 obiettivi; il controllo ne ha chiuso 1. Sulle domande che non aveva mai visto, il ciclo non ha guadagnato nulla rispetto al controllo: 0 giuste contro 1, su 6, nel primo obiettivo, e lo stesso da entrambe le parti negli altri due (4 su 8 e 5 su 8). Nel terzo obiettivo il controllo ha speso i suoi 12 passi a scrivere modifiche che il programma rifiuta, e l'avviso non diceva perché, quindi parte della differenza può venire da lì. Questo ciclo non è ancora pubblico.
 
 Che cosa resta aperto:
 

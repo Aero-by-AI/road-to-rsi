@@ -1,6 +1,6 @@
 # The road to RSI
 
-**Josué Iñaki Pico (Aero-by-AI)** · as of 31 December 2026
+**Josué Iñaki Pico (Aero-by-AI)** · as of 1 January 2027
 
 **English** · [Português](README.pt.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Hrvatski](README.hr.md) · [Български](README.bg.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
 
@@ -117,12 +117,12 @@ The process any AI has to follow here, whoever is leading:
 3. Only adjust what the model already knows.
 4. Before touching anything, write the right answer, what would make you give up and what must not get worse.
 5. One change at a time, the smallest that works.
-6. Compare with 10 random edits of the same size.
+6. Filter with 10 random edits of equal push. Only approve it if it beats all 20k − 1, k = edits tried.
 7. Decide by reading the answers to questions that were not used in the search.
 8. Whoever edits does not see, change or judge the final test.
 9. Always go back to the approved state, and check that you did.
 10. Record everything, failures too. The next round starts by reading it.
-11. Only call it RSI if the new model finds a better edit than the original would.
+11. Only call it RSI if the new model edits a copy of the same model better than the original does.
 
 Rules 3 to 7 came out of my own measurements. The others are still candidates, and rule 1 is half and half.
 
@@ -154,9 +154,9 @@ The tools exist one by one. What I am building now puts them into a single loop,
 - At each step it chooses a change in a piece of the model. The program applies it, asks the questions, compares the answers with the right ones and undoes it.
 - Six tiny rules go in as circuits, each at its moment: start, every step, going off course, success, failure and goal reached.
 - The context is cleaned at every step. What stays is a short note, and the subjects that are not used fade away.
-- The same AI will also run with all of this switched off. That is the control.
+- The same AI also runs with all of this switched off. That is the control.
 
-The first run is still in progress, with three small goals. An earlier start had to be stopped because of a defect in the program. At 16:20 on 31 December it had finished four steps of the first goal: two changes got 0 of 6 each and went into the notebook as failures, and in the other two steps the AI did not propose a valid change. There is no result yet, and this loop is not public yet.
+The first run ended on 31 December, with three small goals and a single run of each side. With the loop on, the AI closed 2 of the 3 goals; the control closed 1. On the questions it had never seen, the loop gained nothing over the control: 0 right against 1, of 6, in the first goal, and the same on both sides in the other two (4 of 8 and 5 of 8). In the third goal, the control spent its 12 steps writing changes that the program refuses, and the warning did not say why, so part of the difference may come from there. This loop is not public yet.
 
 What is still open:
 

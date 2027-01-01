@@ -1,6 +1,6 @@
 # Put do RSI-ja
 
-**Josué Iñaki Pico (Aero-by-AI)** · stanje na dan 31. prosinca 2026.
+**Josué Iñaki Pico (Aero-by-AI)** · stanje na dan 1. siječnja 2027.
 
 [English](README.md) · [Português](README.pt.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · **Hrvatski** · [Български](README.bg.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
 
@@ -117,12 +117,12 @@ Proces koji ovdje mora slijediti svaki AI, tko god vodio:
 3. Prilagođavati samo ono što model već zna.
 4. Prije bilo kakvog diranja zapisati točan odgovor, što bi značilo odustajanje i što se ne smije pogoršati.
 5. Jedna izmjena odjednom, najmanja koja djeluje.
-6. Usporediti s 10 nasumičnih izmjena iste veličine.
+6. Filtrirati s 10 nasumičnih izmjena jednakog poticaja. Odobriti samo ako pobijedi svih 20k − 1, k = isprobane izmjene.
 7. Odlučiti čitanjem odgovora na pitanja koja nisu korištena u potrazi.
 8. Tko uređuje, ne vidi, ne mijenja i ne ocjenjuje završni test.
 9. Uvijek se vratiti na odobreno stanje i provjeriti da je tako.
 10. Zabilježiti sve, i neuspjehe. Sljedeći krug počinje čitanjem toga.
-11. Zvati to RSI samo ako novi model nađe bolju izmjenu nego što bi je našao original.
+11. Zvati to RSI samo ako novi model uredi kopiju istog modela bolje nego original.
 
 Pravila od 3 do 7 proizašla su iz mojih vlastitih mjerenja. Ostala su još kandidati, a pravilo 1 je pola-pola.
 
@@ -154,9 +154,9 @@ Alati postoje jedan po jedan. Ono što sada gradim spaja ih u jedan krug, s jedn
 - U svakom koraku odabere izmjenu na nekom dijelu modela. Program je primijeni, postavi pitanja, usporedi odgovore s točnima i poništi je.
 - Šest sićušnih pravila ulazi kao sklopovi, svako u svom trenutku: početak, svaki korak, skretanje s puta, uspjeh, neuspjeh i dostignut cilj.
 - Kontekst se čisti u svakom koraku. Ostaje kratka bilješka, a teme koje se ne koriste blijede.
-- Isti će AI raditi i sa svime time isključenim. To je kontrola.
+- Isti AI radi i s isključenim svime ovime. To je kontrola.
 
-Prvo pokretanje još traje, s tri mala cilja. Ranije pokretanje moralo se zaustaviti zbog greške u programu. U 16:20 dana 31. prosinca imalo je završena četiri koraka prvog cilja: dvije su izmjene dobile po 0 od 6 i ušle u bilježnicu kao neuspjesi, a u druga dva koraka AI nije predložio valjanu izmjenu. Rezultata još nema, i ovaj krug još nije javan.
+Prvo pokretanje završilo je 31. prosinca, s tri mala cilja i samo jednim pokretanjem svake strane. S uključenim krugom AI je ispunio 2 od 3 cilja, a kontrola 1. Na pitanjima koja nikad nije vidio krug nije dobio ništa u odnosu na kontrolu: 0 točnih prema 1, od 6, u prvom cilju, a u druga dva jednako na obje strane (4 od 8 i 5 od 8). U trećem cilju kontrola je svojih 12 koraka potrošila pišući izmjene koje program odbija, a upozorenje nije reklo zašto, pa dio razlike može dolaziti odatle. Ovaj krug još nije javan.
 
 Što je još otvoreno:
 

@@ -1,6 +1,6 @@
 # O caminho até o RSI
 
-**Josué Iñaki Pico (Aero-by-AI)** · situação em 31 de dezembro de 2026
+**Josué Iñaki Pico (Aero-by-AI)** · situação em 1 de janeiro de 2027
 
 [English](README.md) · **Português** · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Hrvatski](README.hr.md) · [Български](README.bg.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
 
@@ -117,12 +117,12 @@ O processo que qualquer IA segue aqui, seja quem for que conduza:
 3. Só ajuste o que o modelo já sabe.
 4. Antes de mexer, escreva a resposta certa, o que faria desistir e o que não pode piorar.
 5. Uma mudança por vez, a menor que resolve.
-6. Compare com 10 edições sorteadas do mesmo tamanho.
+6. Filtre com 10 edições sorteadas de mesmo empurrão. Só aprove se ganhar de todas as 20k − 1, k = edições tentadas.
 7. Decida lendo as respostas de perguntas que não entraram na busca.
 8. Quem edita não vê, não muda e não julga a prova final.
 9. Volte sempre ao estado aprovado, e confira que voltou.
 10. Guarde tudo, a falha também. A próxima volta começa lendo isso.
-11. Só chame de RSI se o modelo novo achar uma edição melhor do que o original acharia.
+11. Só chame de RSI se o modelo novo editar uma cópia do mesmo aluno melhor que o original.
 
 As regras 3 a 7 saíram das minhas próprias medidas. As outras ainda são candidatas, e a regra 1 é metade de cada.
 
@@ -154,9 +154,9 @@ As ferramentas existem uma a uma. O que estou montando agora junta todas num cic
 - Em cada passo ela escolhe uma mudança numa peça do modelo. O programa aplica, faz as perguntas, compara as respostas com as certas e desfaz.
 - Seis regras minúsculas entram como circuitos, cada uma na sua hora: começo, cada passo, desvio, acerto, erro e objetivo cumprido.
 - O contexto é limpo a cada passo. Fica uma nota curta, e os assuntos que não são usados vão se apagando.
-- A mesma IA também vai rodar com tudo isso desligado. Esse é o controle.
+- A mesma IA também roda com tudo isso desligado. Esse é o controle.
 
-A primeira rodada ainda está em andamento, com três objetivos pequenos. Uma partida anterior teve de ser parada por um defeito do programa. Às 16h20 de 31 de dezembro ela tinha terminado quatro passos do primeiro objetivo: duas mudanças deram 0 de 6 cada e foram para o caderno como falhas, e nos outros dois passos a IA não propôs uma mudança válida. Ainda não há resultado, e esse ciclo ainda não é público.
+A primeira rodada terminou em 31 de dezembro, com três objetivos pequenos e uma única rodada de cada lado. Com o ciclo ligado, a IA fechou 2 dos 3 objetivos; o controle fechou 1. Nas perguntas que ela nunca tinha visto, o ciclo não ganhou nada sobre o controle: 0 certas contra 1, de 6, no primeiro objetivo, e o mesmo dos dois lados nos outros dois (4 de 8 e 5 de 8). No terceiro objetivo, o controle gastou os 12 passos escrevendo mudanças que o programa recusa, e o aviso não dizia por quê, então parte da diferença pode vir daí. Esse ciclo ainda não é público.
 
 O que continua em aberto:
 

@@ -1,6 +1,6 @@
 # Der Weg zu RSI
 
-**Josué Iñaki Pico (Aero-by-AI)** · Stand: 31. Dezember 2026
+**Josué Iñaki Pico (Aero-by-AI)** · Stand: 1. Januar 2027
 
 [English](README.md) · [Português](README.pt.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Hrvatski](README.hr.md) · [Български](README.bg.md) · [Italiano](README.it.md) · **Deutsch**
 
@@ -117,12 +117,12 @@ Der Prozess, dem hier jede KI folgen muss, egal wer führt:
 3. Nur anpassen, was das Modell schon weiß.
 4. Vor jedem Eingriff aufschreiben: die richtige Antwort, was zum Aufgeben führen würde und was nicht schlechter werden darf.
 5. Eine Änderung auf einmal, die kleinste, die wirkt.
-6. Mit 10 zufälligen Änderungen gleicher Größe vergleichen.
+6. Mit 10 zufälligen Änderungen von gleichem Schub filtern. Nur freigeben, wenn sie alle 20k − 1 schlägt, k = ausprobierte Änderungen.
 7. Entscheiden, indem man die Antworten auf Fragen liest, die in der Suche nicht benutzt wurden.
 8. Wer bearbeitet, sieht, ändert und bewertet den Abschlusstest nicht.
 9. Immer zum bestätigten Zustand zurückkehren und prüfen, dass es geklappt hat.
 10. Alles festhalten, auch die Fehlschläge. Die nächste Runde beginnt damit, es zu lesen.
-11. Es nur dann RSI nennen, wenn das neue Modell eine bessere Änderung findet, als das Original es würde.
+11. Es nur dann RSI nennen, wenn das neue Modell eine Kopie desselben Modells besser bearbeitet als das Original.
 
 Die Regeln 3 bis 7 stammen aus meinen eigenen Messungen. Die anderen sind noch Kandidaten, und Regel 1 ist halb und halb.
 
@@ -154,9 +154,9 @@ Die Werkzeuge gibt es einzeln. Was ich jetzt baue, fügt sie zu einem einzigen K
 - Bei jedem Schritt wählt sie eine Änderung an einem Teil des Modells. Das Programm wendet sie an, stellt die Fragen, vergleicht die Antworten mit den richtigen und nimmt sie zurück.
 - Sechs winzige Regeln gehen als Schaltkreise hinein, jede zu ihrem Moment: Start, jeder Schritt, Abweichen vom Kurs, Erfolg, Fehlschlag und Ziel erreicht.
 - Der Kontext wird bei jedem Schritt geleert. Was bleibt, ist eine kurze Notiz, und die Themen, die nicht benutzt werden, verblassen.
-- Dieselbe KI wird auch laufen, während all das ausgeschaltet ist. Das ist die Kontrolle.
+- Dieselbe KI läuft auch mit all dem ausgeschaltet. Das ist die Kontrolle.
 
-Der erste Lauf ist noch im Gange, mit drei kleinen Zielen. Ein früherer Start musste wegen eines Programmfehlers abgebrochen werden. Um 16:20 Uhr am 31. Dezember hatte er vier Schritte des ersten Ziels beendet: Zwei Änderungen erreichten je 0 von 6 und kamen als Fehlschläge ins Notizbuch, und in den anderen zwei Schritten schlug die KI keine gültige Änderung vor. Es gibt noch kein Ergebnis, und dieser Kreislauf ist noch nicht öffentlich.
+Der erste Lauf endete am 31. Dezember, mit drei kleinen Zielen und nur einem Lauf je Seite. Mit eingeschaltetem Kreislauf schaffte die KI 2 der 3 Ziele, die Kontrolle 1. Bei den Fragen, die sie nie gesehen hatte, gewann der Kreislauf gegenüber der Kontrolle nichts: 0 richtige gegen 1, von 6, beim ersten Ziel, und bei den anderen beiden auf beiden Seiten gleich viele (4 von 8 und 5 von 8). Beim dritten Ziel verbrauchte die Kontrolle ihre 12 Schritte mit Änderungen, die das Programm ablehnt, und der Hinweis nannte keinen Grund, daher kann ein Teil des Unterschieds von dort kommen. Dieser Kreislauf ist noch nicht öffentlich.
 
 Was noch offen ist:
 
